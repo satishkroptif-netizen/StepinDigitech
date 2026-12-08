@@ -83,7 +83,7 @@
         message;
 
       var mailto =
-        "mailto:hello@stepindigitech.com?subject=" +
+        "mailto:info@stepindigitech.com?subject=" +
         encodeURIComponent(subject) +
         "&body=" +
         encodeURIComponent(body);
@@ -93,7 +93,7 @@
       var status = document.getElementById("form-status");
       if (status) {
         status.textContent =
-          "Your email app should open with the details filled in. If it does not, email us directly at hello@stepindigitech.com.";
+          "Your email app should open with the details filled in. If it does not, email us directly at info@stepindigitech.com.";
         status.classList.add("is-visible");
       }
     });
