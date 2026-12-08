@@ -37,7 +37,9 @@ Opening `index.html` straight in the browser also works, because every link and 
 
 ## Deployment
 
-The workflow in `.github/workflows/deploy.yml` publishes the site to GitHub Pages on each push to `main`, and can also be run manually from the **Actions** tab. It turns Pages on for the repository itself, so no manual settings change is needed; if the source was set to "Deploy from a branch" earlier, switch **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
+The workflow in `.github/workflows/deploy.yml` publishes the site to GitHub Pages on each push to `main`, and can also be run by hand from the **Actions** tab (**Deploy to GitHub Pages → Run workflow**).
+
+One-time setup: open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**. The workflow's token cannot create the Pages site itself, so the first run fails at "Configure Pages" until this switch is set; after that, every push to `main` deploys.
 
 The site is served from a sub-path (`https://<user>.github.io/StepinDigitech/`), so keep internal links relative (`services.html`, not `/services.html`) or they will break once deployed.
 
