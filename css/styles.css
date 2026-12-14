@@ -842,6 +842,11 @@ p:last-child { margin-bottom: 0; }
   font-size: 0.88rem;
 }
 .form-status.is-visible { display: block; }
+.form-status.is-error {
+  color: #8a1c1c;
+  border-color: rgba(138, 28, 28, 0.35);
+  background: rgba(138, 28, 28, 0.06);
+}
 
 .contact-item {
   display: flex;

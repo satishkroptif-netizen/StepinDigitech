@@ -91,7 +91,13 @@
         <h2 style="font-size: 1.5rem; margin-bottom: 6px;">Start a project</h2>
         <p style="font-size: 0.92rem; margin-bottom: 24px;">Fields marked * are required. Nothing is shared with third parties.</p>
 
-        <form id="contact-form" novalidate>
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <!-- Access key for info@stepindigitech.com. It is public by design. Get it once at https://web3forms.com -->
+          <input type="hidden" name="access_key" value="9e2803f5-6229-4413-b3b0-eba2e12654d4">
+          <input type="hidden" name="subject" value="New project enquiry — stepindigitech.com">
+          <input type="hidden" name="from_name" value="StepinDigitech website">
+          <input type="checkbox" name="botcheck" value="" style="display:none" tabindex="-1" aria-hidden="true">
+
           <div class="field-row">
             <div class="field">
               <label for="name">Full name *</label>
@@ -142,7 +148,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
 
-          <p class="form-note">This opens your email app with the details filled in, so nothing is hidden from you.</p>
+          <p class="form-note">This sends your details straight to info@stepindigitech.com. No email app is needed.</p>
           <p class="form-status" id="form-status" role="status"></p>
         </form>
       </div>

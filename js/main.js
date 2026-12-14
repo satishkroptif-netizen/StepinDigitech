@@ -54,9 +54,25 @@
     }
   }
 
-  /* Contact form -> opens the visitor's mail client with the message pre-filled */
+  /* Contact form -> posted to Web3Forms, which emails info@stepindigitech.com.
+     The visitor stays on the page and no email app opens. */
   var form = document.getElementById("contact-form");
   if (form) {
+    var status = document.getElementById("form-status");
+    var button = form.querySelector("button[type=submit]");
+    var buttonLabel = button ? button.innerHTML : "";
+
+    var showStatus = function (text, isError) {
+      if (!status) return;
+      status.textContent = text;
+      status.classList.add("is-visible");
+      if (isError) {
+        status.classList.add("is-error");
+      } else {
+        status.classList.remove("is-error");
+      }
+    };
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
 
@@ -65,37 +81,72 @@
         return;
       }
 
-      var data = new FormData(form);
-      var name = data.get("name") || "";
-      var email = data.get("email") || "";
-      var company = data.get("company") || "—";
-      var service = data.get("service") || "General enquiry";
-      var budget = data.get("budget") || "Not specified";
-      var message = data.get("message") || "";
-
-      var subject = "New project enquiry — " + service;
-      var body =
-        "Name: " + name + "\n" +
-        "Email: " + email + "\n" +
-        "Company: " + company + "\n" +
-        "Service: " + service + "\n" +
-        "Budget: " + budget + "\n\n" +
-        message;
-
-      var mailto =
-        "mailto:info@stepindigitech.com?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(body);
-
-      window.location.href = mailto;
-
-      var status = document.getElementById("form-status");
-      if (status) {
-        status.textContent =
-          "Your email app should open with the details filled in. If it does not, email us directly at info@stepindigitech.com.";
-        status.classList.add("is-visible");
+      /* Honeypot: people never see this field, so a tick means a bot. */
+      var honey = form.elements.botcheck;
+      if (honey && honey.checked) {
+        return;
       }
+
+      var endpoint = form.getAttribute("action");
+      var payload = {
+        access_key: (form.elements.access_key.value || "").trim(),
+        subject:
+          "New project enquiry — " +
+          (form.elements.service.value || "General enquiry"),
+        from_name: "StepinDigitech website",
+        name: (form.elements.name.value || "").trim(),
+        email: (form.elements.email.value || "").trim(),
+        company: (form.elements.company.value || "").trim() || "Not given",
+        service: form.elements.service.value || "General enquiry",
+        budget: form.elements.budget.value || "Not specified",
+        message: (form.elements.message.value || "").trim()
+      };
+
+      if (button) {
+        button.disabled = true;
+        button.textContent = "Sending…";
+      }
+      showStatus("Sending your enquiry…", false);
+
+      fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(function (response) {
+          return response.json();
+        })
+        .then(function (result) {
+          /* The service answers true or "true", so accept both. */
+          var ok = result && (result.success === true || result.success === "true");
+          if (!ok) {
+            throw new Error((result && result.message) || "Send failed");
+          }
+          form.reset();
+          showStatus(
+            "Thank you, your enquiry is on its way to info@stepindigitech.com. We reply within one working day.",
+            false
+          );
+        })
+        .catch(function (error) {
+          /* The key in the form must be replaced once; say so in the console only. */
+          if (window.console && console.warn) {
+            console.warn("Enquiry form failed:", error && error.message);
+          }
+          showStatus(
+            "We could not send that. Please try again, or email info@stepindigitech.com or call +91 99580 00222.",
+            true
+          );
+        })
+        .then(function () {
+          if (button) {
+            button.disabled = false;
+            button.innerHTML = buttonLabel;
+          }
+        });
     });
   }
 })();

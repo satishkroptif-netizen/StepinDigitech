@@ -47,4 +47,4 @@ The site is served from a sub-path (`https://<user>.github.io/StepinDigitech/`),
 
 - Contact details in the footer of all five pages and on `contact.html` are placeholders — replace the email, phone and address.
 - The six case studies on `work.html` (and the three featured ones on `index.html`) use sample names and metrics.
-- The contact form has no backend: `js/main.js` validates the fields and opens a pre-filled `mailto:` message, so nothing is stored or sent from the site itself. Point it at a form endpoint or backend if you want enquiries captured directly.
+- The contact form posts to Web3Forms, which emails each enquiry to `info@stepindigitech.com` without opening a mail app. It needs one access key: create it at <https://web3forms.com> with `info@stepindigitech.com`, then replace `YOUR_WEB3FORMS_ACCESS_KEY` in the hidden `access_key` field on `contact.html`. The key is public by design.
