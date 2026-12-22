@@ -863,9 +863,18 @@ p:last-child { margin-bottom: 0; }
   width: 18px;
   height: 18px;
   flex: none;
-  margin-top: 3px;
+  margin: 3px 0 0;
+  padding: 0;
+  border: 0;
+  appearance: auto;
+  -webkit-appearance: checkbox;
   accent-color: var(--royal);
   cursor: pointer;
+}
+.check input:focus {
+  outline: 2px solid var(--royal);
+  outline-offset: 2px;
+  box-shadow: none;
 }
 
 /* ---------- Privacy notice ---------- */
