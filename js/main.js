@@ -330,12 +330,6 @@
       }
     };
 
-    chatAdd(
-      "bot",
-      "Hello. I answer common questions about StepinDigitech using text from this website: services, pricing, timelines, our work and contact details. I do not save your messages. What would you like to know?",
-      true
-    );
-
     var chatChipList = [
       { label: "Services", id: "services" },
       { label: "Pricing", id: "pricing" },
