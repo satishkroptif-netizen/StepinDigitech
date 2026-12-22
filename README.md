@@ -18,7 +18,7 @@ Plain HTML, CSS and JavaScript. No build step, no package manager, no dependenci
 Shared files:
 
 - `css/styles.css` — all styling, including the royal blue palette (`#4169e1`) defined as CSS custom properties at the top, and the responsive breakpoints at the bottom.
-- `js/main.js` — mobile menu toggle, footer year, scroll-reveal animations and the contact form handler.
+- `js/main.js` — mobile menu toggle, footer year, scroll-reveal animations, the contact form handler and the chat helper.
 - `.github/workflows/deploy.yml` — deploys the site to GitHub Pages on every push to `main`.
 
 The header and footer markup is repeated in each page rather than included, so editing navigation or footer details means editing all six files.
@@ -50,3 +50,11 @@ The site is served from a sub-path (`https://<user>.github.io/StepinDigitech/`),
 - Every visitor must tick the consent checkbox before the form sends. The checkbox links to `privacy.html`, which carries the notice required by the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025 (notice, purpose, processor, retention, rights, withdrawal, grievance officer).
 - If the form adds new fields, or a new service starts to handle the data, update `privacy.html` and its "Last updated" date.
 - The site sets no cookies and loads no analytics. Google Fonts is the only third party requested by every page, and it is disclosed in the notice.
+
+## Chat helper
+
+- `js/main.js` adds a small chat button to every page. It is plain JavaScript with no third party and no network requests.
+- Answers are fixed text in the `chatAnswers` list in `js/main.js`, taken from the content of this site. Each answer has `terms` (words that match a visitor question) and `text` (the reply, which may hold links). `{{contact}}` in a reply becomes the contact form link.
+- Questions with no match get a reply that links to the contact form. The panel also has a permanent link to the contact form and quick-reply buttons.
+- The helper keeps the conversation in memory only. It sets no cookies and saves nothing, so `privacy.html` states this in section 7. If the helper ever starts to send or store data, update `privacy.html` first.
+- To change an answer or add one, edit `chatAnswers` in `js/main.js`. To change the quick-reply buttons, edit `chatChipList`.
