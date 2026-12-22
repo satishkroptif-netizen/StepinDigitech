@@ -99,7 +99,8 @@
         company: (form.elements.company.value || "").trim() || "Not given",
         service: form.elements.service.value || "General enquiry",
         budget: form.elements.budget.value || "Not specified",
-        message: (form.elements.message.value || "").trim()
+        message: (form.elements.message.value || "").trim(),
+        consent: "Yes — privacy notice accepted"
       };
 
       if (button) {

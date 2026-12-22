@@ -89,7 +89,7 @@
       <!-- Form -->
       <div class="form-card" id="contact-form-card">
         <h2 style="font-size: 1.5rem; margin-bottom: 6px;">Start a project</h2>
-        <p style="font-size: 0.92rem; margin-bottom: 24px;">Fields marked * are required. Nothing is shared with third parties.</p>
+        <p style="font-size: 0.92rem; margin-bottom: 24px;">Fields marked * are required. We use your details only to answer your enquiry. Read the <a href="privacy.html">privacy notice</a>.</p>
 
         <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
           <!-- Access key for info@stepindigitech.com. It is public by design. Get it once at https://web3forms.com -->
@@ -141,6 +141,13 @@
           <div class="field">
             <label for="message">What are you trying to build or fix? *</label>
             <textarea id="message" name="message" required placeholder="A sentence or two about the problem, the people affected, and any deadline you are working to."></textarea>
+          </div>
+
+          <div class="field field--check">
+            <label class="check" for="consent">
+              <input id="consent" name="consent" type="checkbox" required>
+              <span>I agree that StepinDigitech may use the details above to reply to this enquiry, as set out in the <a href="privacy.html">privacy notice</a>. *</span>
+            </label>
           </div>
 
           <button class="btn btn--primary" type="submit">
@@ -218,6 +225,7 @@
           <li><a href="about.html">About us</a></li>
           <li><a href="work.html">Case studies</a></li>
           <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy notice</a></li>
         </ul>
       </div>
       <div>
