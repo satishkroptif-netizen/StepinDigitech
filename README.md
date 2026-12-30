@@ -50,6 +50,7 @@ The site is served from a sub-path (`https://<user>.github.io/StepinDigitech/`),
 - Every visitor must tick the consent checkbox before the form sends. The checkbox links to `privacy.html`, which carries the notice required by the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025 (notice, purpose, processor, retention, rights, withdrawal, grievance officer).
 - If the form adds new fields, or a new service starts to handle the data, update `privacy.html` and its "Last updated" date.
 - The site sets no cookies and loads no analytics. Google Fonts is the only third party requested by every page, and it is disclosed in the notice.
+- WhatsApp messaging uses Meta's WhatsApp Business Platform (WhatsApp API). Section 8 of `privacy.html` names Meta, links the WhatsApp privacy policy, and gives the STOP and deletion routes that Meta asks for. If the WhatsApp number, provider or message use changes, update that section and the "Last updated" date.
 
 ## Chat helper
 
