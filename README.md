@@ -14,6 +14,7 @@ Plain HTML, CSS and JavaScript. No build step, no package manager, no dependenci
 | `about.html` | About | Story, values and stats |
 | `contact.html` | Contact | Contact details, enquiry form with a consent checkbox and a FAQ |
 | `privacy.html` | Privacy notice | What personal data the enquiry form collects, why, who processes it, how long it is kept, and the rights of the person under the DPDP Act, 2023 |
+| `terms.html` | Terms and conditions | Rules for using the website and for our services: enquiries, fees, payments, scope changes, delivery, ownership, confidentiality, liability, termination, governing law and contact |
 
 Shared files:
 
@@ -21,7 +22,7 @@ Shared files:
 - `js/main.js` — mobile menu toggle, footer year, scroll-reveal animations, the contact form handler and the chat helper.
 - `.github/workflows/deploy.yml` — deploys the site to GitHub Pages on every push to `main`.
 
-The header and footer markup is repeated in each page rather than included, so editing navigation or footer details means editing all six files.
+The header and footer markup is repeated in each page rather than included, so editing navigation or footer details means editing all seven files.
 
 ## Preview locally
 
@@ -49,6 +50,7 @@ The site is served from a sub-path (`https://<user>.github.io/StepinDigitech/`),
 - The form posts to Web3Forms, which emails each enquiry to `info@stepindigitech.com` without opening a mail app. The access key is in the hidden `access_key` field on `contact.html` and is public by design. To change it, create a new key at <https://web3forms.com> for `info@stepindigitech.com` and replace the value.
 - Every visitor must tick the consent checkbox before the form sends. The checkbox links to `privacy.html`, which carries the notice required by the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025 (notice, purpose, processor, retention, rights, withdrawal, grievance officer).
 - If the form adds new fields, or a new service starts to handle the data, update `privacy.html` and its "Last updated" date.
+- The footer on every page links the privacy notice and the terms and conditions. The consent checkbox on `contact.html` also links `terms.html`. Check the commercial terms in `terms.html` (advance, 7-day invoice and review periods, 14-day cancellation notice, refunds, liability cap) against how the business really works, and update the "Last updated" date when it changes.
 - The site sets no cookies and loads no analytics. Google Fonts is the only third party requested by every page, and it is disclosed in the notice.
 - WhatsApp messaging uses Meta's WhatsApp Business Platform (WhatsApp API). Section 8 of `privacy.html` names Meta, links the WhatsApp privacy policy, and gives the STOP and deletion routes that Meta asks for. If the WhatsApp number, provider or message use changes, update that section and the "Last updated" date.
 
